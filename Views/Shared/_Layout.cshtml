@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6ef" />
+    <title>@ViewData["Title"] | مشتل العائلة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" asp-controller="Home" asp-action="Index" aria-label="مشتل العائلة، الصفحة الرئيسية">
+            <span class="brand-mark" aria-hidden="true"><i data-lucide="sprout"></i></span>
+            <span>مشتل العائلة</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="التنقل الرئيسي">
+            <a asp-controller="Home" asp-action="Catalog">النباتات</a>
+            <a asp-controller="Home" asp-action="Catalog" asp-route-scope="natural">المنتجات الطبيعية</a>
+            <a class="nav-cart" asp-controller="Home" asp-action="Cart"><i data-lucide="shopping-bag"></i><span>السلة</span></a>
+        </nav>
+    </header>
+    <main id="main-content">@RenderBody()</main>
+    <footer class="site-footer">
+        <address class="footer-contact">
+            <p class="footer-credit">تم الإنشاء بواسطة: <bdi>Mukhtar Hussien</bdi></p>
+            <p>للتواصل معي: <a href="tel:+9647880579673" dir="ltr">+964 7880579673</a></p>
+            <p>تيليغرام: <a href="https://t.me/X6_DX" target="_blank" rel="noopener noreferrer" dir="ltr">X6_DX</a></p>
+            <p>واتساب: <a href="https://wa.me/9647880579673" target="_blank" rel="noopener noreferrer" dir="ltr">KKK_W</a></p>
+        </address>
+    </footer>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

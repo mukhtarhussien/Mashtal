@@ -1,0 +1,16 @@
+@model mashtalweb.ViewModels.OrderSubmittedViewModel
+@{
+    ViewData["Title"] = "تم حفظ الطلب";
+}
+<section class="empty-product page-wrap">
+    <div class="empty-state reveal">
+        <span class="empty-illustration"><i data-lucide="clipboard-check"></i></span>
+        <h1>تم حفظ طلبك للمراجعة</h1>
+        <p>رقم الطلب: @Model.RequestId. هذا لا يعني تأكيد الطلب.</p>
+        @if (!string.IsNullOrWhiteSpace(Model.WhatsAppUrl))
+        {
+            <a class="button button-primary" href="@Model.WhatsAppUrl" target="_blank" rel="noopener noreferrer"><span>إرسال نسخة عبر واتساب</span><i data-lucide="message-circle"></i></a>
+        }
+        <a class="text-link" asp-controller="Home" asp-action="Catalog">متابعة التصفح <i data-lucide="arrow-left"></i></a>
+    </div>
+</section>

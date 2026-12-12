@@ -1,0 +1,71 @@
+@using mashtalweb.Models
+@{
+    var natural = (string)ViewBag.Scope == "natural";
+    var query = (string?)ViewBag.Query;
+    var type = (string?)ViewBag.Type;
+    var products = (List<Product>)ViewBag.Products;
+    ViewData["Title"] = natural ? "المنتجات الطبيعية" : "الزرع";
+}
+<section class="catalog-page page-wrap">
+    <form class="search-form reveal" asp-controller="Home" asp-action="Catalog" method="get" role="search">
+        <input type="hidden" name="scope" value="@(natural ? "natural" : "plants")" />
+        @if (!string.IsNullOrWhiteSpace(type))
+        {
+            <input type="hidden" name="type" value="@type" />
+        }
+        <i data-lucide="search" aria-hidden="true"></i>
+        <label class="visually-hidden" for="catalog-search">ابحث في @(natural ? "المنتجات الطبيعية" : "الزرع")</label>
+        <input id="catalog-search" type="search" name="q" value="@query" placeholder="@(natural ? "ابحث في المنتجات الطبيعية..." : "ابحث عن نبتة أو شتلة...")" />
+        <button type="submit" aria-label="بحث"><i data-lucide="arrow-left"></i></button>
+    </form>
+    <nav class="catalog-sections reveal" aria-label="أقسام المتجر">
+        <a class="section-chip @(!natural ? "is-active" : "")" asp-controller="Home" asp-action="Catalog"><i data-lucide="sprout"></i> الزرع</a>
+        <a class="section-chip @(natural && string.IsNullOrWhiteSpace(type) ? "is-active" : "")" asp-controller="Home" asp-action="Catalog" asp-route-scope="natural"><i data-lucide="leaf"></i> المنتجات الطبيعية</a>
+        <a class="section-chip @(type == "oils" || type == "oil" ? "is-active" : "")" asp-controller="Home" asp-action="Catalog" asp-route-scope="natural" asp-route-type="oils"><i data-lucide="droplets"></i> الزيوت</a>
+    </nav>
+    <div class="catalog-top reveal">
+        <p class="eyebrow">مشتل العائلة</p>
+        <h1>@(natural ? (type is "oils" or "oil" ? "الزيوت الطبيعية" : type == "honey" ? "العسل الطبيعي" : type == "vinegar" ? "خل التفاح" : "المنتجات الطبيعية") : "الزرع والنباتات")</h1>
+        <p class="catalog-lead">@(natural ? "منتجاتنا الطبيعية" : "تصفح النباتات من مشتلنا")</p>
+    </div>
+    @if (natural)
+    {
+        <nav class="category-list reveal" aria-label="فئات المنتجات الطبيعية">
+            <a class="category-chip" asp-controller="Home" asp-action="Catalog" asp-route-scope="natural" asp-route-type="honey"><i data-lucide="droplets"></i> العسل الطبيعي</a>
+            <a class="category-chip" asp-controller="Home" asp-action="Catalog" asp-route-scope="natural" asp-route-type="vinegar"><i data-lucide="apple"></i> خل التفاح</a>
+            <a class="category-chip" asp-controller="Home" asp-action="Catalog" asp-route-scope="natural" asp-route-type="oils"><i data-lucide="leaf"></i> الزيوت الطبيعية</a>
+        </nav>
+    }
+    @if (products.Count == 0)
+    {
+        <div class="empty-state reveal" aria-live="polite">
+            <span class="empty-illustration"><i data-lucide="@(string.IsNullOrWhiteSpace(query) ? "flower-2" : "search-x")"></i></span>
+            <h2>لا شيء يوجد هنا</h2>
+            <p>@(string.IsNullOrWhiteSpace(query) ? "ما تمت إضافة منتجات لهذا القسم بعد." : $"ماكو منتجات باسم «{query}» حالياً.")</p>
+        </div>
+    }
+    else
+    {
+        <div class="product-grid catalog-products">
+            @foreach (var product in products)
+            {
+                <article class="product-card">
+                    <a class="product-image-link" asp-controller="Home" asp-action="Product" asp-route-id="@product.Id" aria-label="تفاصيل @product.Name">
+                        <img class="product-image" src="@product.ImageUrl" alt="@product.Name" loading="lazy" />
+                    </a>
+                    <div class="product-info">
+                        <h2>@product.Name</h2>
+                        <div class="product-actions">
+                            <span class="product-price">@product.Price.ToString("N0") د.ع</span>
+                            <a class="product-arrow" asp-controller="Home" asp-action="Product" asp-route-id="@product.Id" aria-label="الانتقال إلى تفاصيل @product.Name"><i data-lucide="arrow-left"></i></a>
+                        </div>
+                        @if (!product.IsAvailable)
+                        {
+                            <span class="availability-label">غير متوفر حالياً</span>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

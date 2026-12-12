@@ -1,0 +1,62 @@
+@using mashtalweb.ViewModels
+@model CheckoutInput
+@{
+    var lines = (List<CartLineViewModel>)ViewBag.CartLines;
+    var total = (decimal)ViewBag.CartTotal;
+}
+<section class="empty-product page-wrap cart-page">
+    <a class="back-link reveal" asp-controller="Home" asp-action="Catalog"><i data-lucide="arrow-right"></i> العودة إلى المنتجات</a>
+    <h1 class="cart-title">سلة المشتريات</h1>
+    @if (TempData["CartError"] is string cartError)
+    {
+        <p class="form-error" role="alert">@cartError</p>
+    }
+    @if (lines.Count == 0)
+    {
+        <div class="empty-state reveal" aria-live="polite">
+            <span class="empty-illustration"><i data-lucide="shopping-bag"></i></span>
+            <h2>سلتك فارغة حالياً</h2>
+            <p>لما تختار منتجات من المشتل، راح تظهر هنا.</p>
+            <a class="button button-primary" asp-controller="Home" asp-action="Catalog"><span>استكشف النباتات</span><i data-lucide="arrow-left"></i></a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-lines">
+            @foreach (var line in lines)
+            {
+                <article class="cart-line">
+                    <img src="@line.Product.ImageUrl" alt="@line.Product.Name" />
+                    <div class="cart-line-info">
+                        <h2>@line.Product.Name</h2>
+                        <p>@line.Product.Price.ToString("N0") د.ع للوحدة</p>
+                        <p>المجموع: @line.LineTotal.ToString("N0") د.ع</p>
+                    </div>
+                    <form asp-controller="Home" asp-action="UpdateCart" method="post" class="cart-quantity-form">
+                        <input type="hidden" name="productId" value="@line.Product.Id" />
+                        <label class="visually-hidden" for="quantity-@line.Product.Id">الكمية لـ @line.Product.Name</label>
+                        <input id="quantity-@line.Product.Id" name="quantity" type="number" min="0" max="20" value="@line.Quantity" />
+                        <button type="submit" class="small-action">تحديث</button>
+                    </form>
+                    <form asp-controller="Home" asp-action="RemoveFromCart" method="post">
+                        <input type="hidden" name="productId" value="@line.Product.Id" />
+                        <button type="submit" class="remove-action">حذف</button>
+                    </form>
+                </article>
+            }
+        </div>
+        <p class="cart-total">المجموع الكلي: @total.ToString("N0") د.ع</p>
+        <form asp-controller="Home" asp-action="SubmitOrder" method="post" class="checkout-form">
+            <h2>بيانات إرسال الطلب</h2>
+            <div asp-validation-summary="ModelOnly" class="form-error" role="alert"></div>
+            <label asp-for="CustomerName">الاسم</label>
+            <input asp-for="CustomerName" autocomplete="name" />
+            <span asp-validation-for="CustomerName" class="field-error"></span>
+            <label asp-for="CustomerPhone">رقم الهاتف</label>
+            <input asp-for="CustomerPhone" type="tel" autocomplete="tel" dir="ltr" />
+            <span asp-validation-for="CustomerPhone" class="field-error"></span>
+            <button class="button button-primary" type="submit"><span>إرسال الطلب</span><i data-lucide="send"></i></button>
+            <p class="handoff-note">سيُحفظ طلبك للمراجعة؛ الإرسال لا يعني تأكيد الطلب.</p>
+        </form>
+    }
+</section>

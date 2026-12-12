@@ -1,0 +1,44 @@
+@using mashtalweb.Models
+@{
+    var product = ViewBag.Product as Product;
+    ViewData["Title"] = product?.Name ?? "تفاصيل المنتج";
+}
+<section class="empty-product page-wrap">
+    <a class="back-link reveal" asp-controller="Home" asp-action="Catalog"><i data-lucide="arrow-right"></i> العودة إلى الزرع</a>
+    @if (product is null)
+    {
+        <div class="empty-state reveal" aria-live="polite">
+            <span class="empty-illustration"><i data-lucide="leaf"></i></span>
+            <h1>لا شيء يوجد هنا</h1>
+            <p>المنتج غير متوفر أو لم تتم إضافته بعد.</p>
+            <a class="button button-primary" asp-controller="Home" asp-action="Catalog"><span>تصفح المنتجات</span><i data-lucide="arrow-left"></i></a>
+        </div>
+    }
+    else
+    {
+        <article class="db-product-detail">
+            <img src="@product.ImageUrl" alt="@product.Name" />
+            <div class="db-product-copy">
+                <h1>@product.Name</h1>
+                <p class="db-product-price">@product.Price.ToString("N0") د.ع</p>
+                <section aria-labelledby="description-title">
+                    <h2 id="description-title">عن المنتج</h2>
+                    <p>@product.Description</p>
+                </section>
+                @if (product.IsAvailable)
+                {
+                    <form asp-controller="Home" asp-action="AddToCart" method="post" class="add-to-cart-form">
+                        <input type="hidden" name="productId" value="@product.Id" />
+                        <label for="quantity">الكمية</label>
+                        <input id="quantity" name="quantity" type="number" min="1" max="20" value="1" />
+                        <button class="button button-primary" type="submit"><span>أضف إلى السلة</span><i data-lucide="shopping-cart"></i></button>
+                    </form>
+                }
+                else
+                {
+                    <p class="availability-label">غير متوفر حالياً</p>
+                }
+            </div>
+        </article>
+    }
+</section>

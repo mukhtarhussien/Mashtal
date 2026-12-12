@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "مشتل العائلة";
+}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-photo" role="img" aria-label="شتلة تنمو في تربة المشتل بين النباتات"></div>
+    <div class="hero-content page-wrap">
+        <span class="eyebrow reveal">من أرضنا إلى بيتكم</span>
+        <h1 id="hero-title" class="reveal">مشتل العائلة</h1>
+        <p class="hero-subtitle reveal">نزرع الطبيعة.. ونكبر معكم</p>
+        <a class="button button-primary reveal" asp-controller="Home" asp-action="Catalog">
+            <span>استكشف النباتات</span><i data-lucide="arrow-left" aria-hidden="true"></i>
+        </a>
+    </div>
+    <a class="scroll-hint" href="#explore" aria-label="تابع إلى استكشاف النباتات"><i data-lucide="chevron-down"></i></a>
+</section>
+<section class="intro-section page-wrap" id="explore">
+    <div class="section-heading reveal"><span class="heading-line"></span><h2>من المشتل إلى مساحتك</h2><span class="heading-line"></span></div>
+    <p class="intro-copy reveal">اكتشف النباتات والأشجار والزهور من مشتل العائلة.</p>
+    <a class="text-link reveal" asp-controller="Home" asp-action="Catalog">تصفح النباتات <i data-lucide="arrow-left"></i></a>
+</section>
